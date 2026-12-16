@@ -79,11 +79,21 @@ jobs:
       - name: Resolve Xcode packages
         run: xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj
       - name: Build unsigned iOS app
-        run: >-
-          xcodebuild -project ios/App/App.xcodeproj -target App
-          -configuration Release -sdk iphoneos
-          -derivedDataPath "$RUNNER_TEMP/NOVA-iOS"
-          build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+        shell: bash
+        run: |
+          set +e
+          xcodebuild -project ios/App/App.xcodeproj -target App \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/NOVA-iOS" \
+            build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            > "$RUNNER_TEMP/xcodebuild.log" 2>&1
+          build_status=$?
+          if [ "$build_status" -ne 0 ]; then
+            tail -n 50 "$RUNNER_TEMP/xcodebuild.log" | sed 's/%/%25/g; s/\r/%0D/g' | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+          exit "$build_status"
       - name: Package unsigned IPA
         run: |
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
