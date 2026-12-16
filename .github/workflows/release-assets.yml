@@ -84,7 +84,6 @@ jobs:
           set +e
           xcodebuild -project ios/App/App.xcodeproj -target App \
             -configuration Release -sdk iphoneos \
-            -derivedDataPath "$RUNNER_TEMP/NOVA-iOS" \
             build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             > "$RUNNER_TEMP/xcodebuild.log" 2>&1
           build_status=$?
@@ -96,8 +95,10 @@ jobs:
           exit "$build_status"
       - name: Package unsigned IPA
         run: |
+          app_path="$(find "$HOME/Library/Developer/Xcode/DerivedData" -path '*/Build/Products/Release-iphoneos/App.app' -print -quit)"
+          if [ -z "$app_path" ]; then echo "App.app was not produced by xcodebuild"; exit 1; fi
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          cp -R "$RUNNER_TEMP/NOVA-iOS/Build/Products/Release-iphoneos/App.app" "$RUNNER_TEMP/ipa/Payload/App.app"
+          cp -R "$app_path" "$RUNNER_TEMP/ipa/Payload/App.app"
           ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/ipa/Payload" "$RUNNER_TEMP/NOVA-v0.1.0-unsigned.ipa"
       - name: Upload unsigned IPA to the release
         env:
