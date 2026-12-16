@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+.cache/
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.log
+.DS_Store
+
+# Native build output
+android/.gradle/
+android/app/build/
+android/build/
+android/captures/
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/

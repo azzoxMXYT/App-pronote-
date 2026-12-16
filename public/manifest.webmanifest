@@ -1,0 +1,15 @@
+{
+  "name": "NOVA — Vie scolaire",
+  "short_name": "NOVA",
+  "description": "Le compagnon de vie scolaire qui rassemble votre PRONOTE et votre organisation.",
+  "lang": "fr-FR",
+  "theme_color": "#f7f8fc",
+  "background_color": "#f7f8fc",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "start_url": "/",
+  "icons": [
+    { "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
