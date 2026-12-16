@@ -15,6 +15,12 @@ npm run dev
 
 Le mode découverte s’ouvre avec des **données fictives**. Aucun identifiant n’est requis pour parcourir l’application. Le front web utilise `/api` en relatif ; Vite relaie ces requêtes au serveur local.
 
+## GitHub Pages
+
+Le site statique est publié sur [NOVA — GitHub Pages](https://azzoxmxyt.github.io/App-pronote-/). Le workflow `.github/workflows/deploy-pages.yml` redéploie le site à chaque push sur la branche de déploiement et peut aussi être lancé manuellement depuis **Actions**. Le chemin de base du projet, le manifeste PWA et le service worker sont adaptés à l’URL Pages.
+
+GitHub Pages n’héberge que le front-end, **pas l’API Express**. Sans serveur API configuré, NOVA reste en mode découverte et désactive la connexion PRONOTE : n’entre pas de mot de passe sur cette démo. Pour activer la connexion, héberge l’API NOVA séparément en HTTPS, définis la variable de dépôt `VITE_API_BASE_URL` avec son origine, puis autorise l’origine `https://azzoxmxyt.github.io` via `CORS_ORIGINS` sur le serveur API.
+
 ### Relier un compte PRONOTE
 
 Dans l’application, choisis **Connecter Pronote**, puis renseigne l’adresse HTTPS officielle, le type de compte, l’identifiant et le mot de passe. Par sécurité, la connexion réelle est désactivée dans l’aperçu Arena : utilise une instance NOVA déployée et de confiance avant de saisir des identifiants. Si la connexion passe par un ENT, sélectionne-le dans la liste. Les comptes élève et parent sont pris en charge ; pour un compte parent, un profil enfant peut être choisi après la connexion.

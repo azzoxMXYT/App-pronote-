@@ -1030,12 +1030,14 @@ function ConnectionModal({ onClose, onConnect }: { onClose: () => void; onConnec
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const previewOnly = window.location.hostname.toLowerCase().endsWith('.e2b.app');
+  const hostname = window.location.hostname.toLowerCase();
+  const previewOnly = hostname.endsWith('.e2b.app')
+    || (hostname.endsWith('.github.io') && !import.meta.env.VITE_API_BASE_URL);
   const change = (key: keyof LoginPayload, value: string) => setForm((current) => ({ ...current, [key]: value }));
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (previewOnly) {
-      setError('La connexion réelle est désactivée dans cet aperçu. Déploie NOVA sur une instance HTTPS de confiance avant de saisir tes identifiants.');
+      setError('La connexion PRONOTE n’est pas configurée sur cet hébergement de démonstration. N’entre pas ton mot de passe ici.');
       return;
     }
     setError('');
@@ -1047,7 +1049,7 @@ function ConnectionModal({ onClose, onConnect }: { onClose: () => void; onConnec
   return <ModalFrame onClose={onClose} className="connection-modal">
     <div className="connection-visual"><BrandMark /><span className="connection-glow" /><div className="connection-visual-copy"><span className="welcome-kicker"><Sparkles size={13} /> UN SEUL ESPACE, TOUTE TA VIE SCOLAIRE</span><h2>Retrouve tes<br />repères.</h2><p>Planning, notes, devoirs et messages réunis dans NOVA.</p><div className="connection-feature"><CheckCircle2 size={16} /><span>Connexion sécurisée à ton établissement</span></div><div className="connection-feature"><CheckCircle2 size={16} /><span>Pas de mot de passe enregistré dans le navigateur</span></div></div><span className="connection-visual-caption">NOVA · VIE SCOLAIRE</span></div>
     <div className="connection-form-side"><button className="modal-close" aria-label="Fermer" onClick={onClose}><X size={19} /></button><div className="connection-form-head"><div className="eyebrow">BIENVENUE SUR NOVA</div><h2>Connecter Pronote</h2><p>Utilise les informations de connexion fournies par ton établissement.</p></div>
-      {previewOnly && <div className="preview-auth-warning"><ShieldCheck size={17} /><span><strong>Aperçu de démonstration</strong> Pour protéger ton compte, la connexion réelle est désactivée ici. N’entre pas ton mot de passe dans cet aperçu.</span></div>}
+      {previewOnly && <div className="preview-auth-warning"><ShieldCheck size={17} /><span><strong>Connexion PRONOTE non configurée</strong> Cet hébergement statique ne contient pas l’API NOVA. N’entre pas ton mot de passe ; configure d’abord une API HTTPS de confiance.</span></div>}
       <form className="connect-form" onSubmit={submit}>
         <div className="account-type-tabs"><button type="button" className={form.accountType === 'student' ? 'active' : ''} onClick={() => change('accountType', 'student')}><GraduationCap size={16} /> Élève</button><button type="button" className={form.accountType === 'parent' ? 'active' : ''} onClick={() => change('accountType', 'parent')}><Users size={16} /> Parent</button></div>
         <label className="field-label">Adresse de ton espace Pronote<input value={form.url} onChange={(event) => change('url', event.target.value)} placeholder="https://…/pronote/eleve.html" autoComplete="url" inputMode="url" required /></label>
@@ -1056,8 +1058,8 @@ function ConnectionModal({ onClose, onConnect }: { onClose: () => void; onConnec
         <label className="field-label">Mot de passe<span className="password-input"><input type={showPassword ? 'text' : 'password'} value={form.password} onChange={(event) => change('password', event.target.value)} placeholder="Ton mot de passe" autoComplete="current-password" required /><button type="button" aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} onClick={() => setShowPassword((visible) => !visible)}>{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button></span></label>
         <details className="optional-pin"><summary>Code PIN de l’application (si demandé)</summary><label className="field-label">Code PIN<input value={form.accountPin ?? ''} onChange={(event) => change('accountPin', event.target.value)} placeholder="Optionnel" autoComplete="one-time-code" /></label></details>
         {error && <div className="form-error"><CircleHelp size={16} /><span>{error}</span></div>}
-        <div className="credential-note"><ShieldCheck size={16} /><span>{previewOnly ? 'Aucun identifiant ne sera envoyé depuis cet aperçu. Déploie NOVA en HTTPS sur un serveur de confiance avant de connecter ton compte.' : 'Les identifiants sont transmis au serveur NOVA pour ouvrir la session Pronote. Ils ne sont pas enregistrés durablement. Connecte-toi uniquement depuis une version de confiance.'}</span></div>
-        <button className="button button-primary button-full" type="submit" disabled={submitting || previewOnly}>{previewOnly ? <>Connexion après déploiement <ArrowRight size={16} /></> : submitting ? <><span className="button-spinner" /> Connexion en cours…</> : <>Se connecter <ArrowRight size={16} /></>}</button>
+        <div className="credential-note"><ShieldCheck size={16} /><span>{previewOnly ? 'Aucun identifiant ne sera envoyé depuis cette démo. GitHub Pages ne fait qu’héberger le site ; une API NOVA HTTPS de confiance est requise pour connecter PRONOTE.' : 'Les identifiants sont transmis au serveur NOVA pour ouvrir la session Pronote. Ils ne sont pas enregistrés durablement. Connecte-toi uniquement depuis une version de confiance.'}</span></div>
+        <button className="button button-primary button-full" type="submit" disabled={submitting || previewOnly}>{previewOnly ? <>API requise pour se connecter <ArrowRight size={16} /></> : submitting ? <><span className="button-spinner" /> Connexion en cours…</> : <>Se connecter <ArrowRight size={16} /></>}</button>
         <div className="connection-disclaimer">Connecteur non officiel · NOVA n’est pas affiliée à Index Éducation.</div>
       </form>
     </div>

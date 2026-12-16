@@ -1,6 +1,7 @@
 import type { DashboardData } from '../types';
 
-const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL?.trim();
+const apiBase = (configuredApiBase || import.meta.env.BASE_URL.replace(/\/$/, '')).replace(/\/$/, '');
 
 export class ApiError extends Error {
   status: number;
