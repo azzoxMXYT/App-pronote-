@@ -21,6 +21,8 @@ Le site statique est publié sur [NOVA — GitHub Pages](https://azzoxmxyt.githu
 
 GitHub Pages n’héberge que le front-end, **pas l’API Express**. Sans serveur API configuré, NOVA reste en mode découverte et désactive la connexion PRONOTE : n’entre pas de mot de passe sur cette démo. Pour activer la connexion, héberge l’API NOVA séparément en HTTPS, définis la variable de dépôt `VITE_API_BASE_URL` avec son origine, puis autorise l’origine `https://azzoxmxyt.github.io` via `CORS_ORIGINS` sur le serveur API.
 
+Le workflow `.github/workflows/release-assets.yml` prépare les téléchargements de la release `v0.1.0` : APK Android de débogage, HTML et bundle web complet, IPA iOS non signé. L’IPA doit être signé avec un certificat Apple et un profil de provisioning avant de pouvoir être installé sur un iPhone.
+
 ### Relier un compte PRONOTE
 
 Dans l’application, choisis **Connecter Pronote**, puis renseigne l’adresse HTTPS officielle, le type de compte, l’identifiant et le mot de passe. Par sécurité, la connexion réelle est désactivée dans l’aperçu Arena : utilise une instance NOVA déployée et de confiance avant de saisir des identifiants. Si la connexion passe par un ENT, sélectionne-le dans la liste. Les comptes élève et parent sont pris en charge ; pour un compte parent, un profil enfant peut être choisi après la connexion.
