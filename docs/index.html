@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steadyhall: Share your videos. Keep the noise out.</title>
-<meta name="description" content="Steadyhall is a plain place to upload, watch and talk about videos. No ads inserted into your videos.">
+<title>Steadyhall : partagez vos vidéos, sans le bruit</title>
+<meta name="description" content="Steadyhall est un endroit simple pour envoyer, regarder et discuter de vidéos. Aucune publicité n'est insérée dans vos vidéos.">
 <style>
   :root { --accent: #4f46e5; --ink: #111827; --muted: #4b5563; --bg: #ffffff; --line: #e5e7eb; }
   * { box-sizing: border-box; }
@@ -22,73 +22,74 @@
   .btn { display: inline-block; padding: 12px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; margin: 6px 8px 6px 0; }
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-ghost { border: 1px solid var(--accent); color: var(--accent); }
-  .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+  .hidden { display: none; }
   .note { font-size: 14px; color: var(--muted); }
   footer { padding: 28px 0 48px; font-size: 14px; color: var(--muted); }
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="mark" href="#top">Steadyhall</a><span class="note">Early access</span></div></header>
+<header><div class="wrap"><a class="mark" href="#top">Steadyhall</a><span class="note">Accès anticipé</span></div></header>
 <main id="top">
 
 <section>
-  <h1>Share your videos. Keep the noise out.</h1>
-  <p>Steadyhall is a plain place to upload, watch and talk about videos. Nothing is inserted into your videos, and sign-in errors tell you what went wrong.</p>
-  <a class="btn btn-primary" id="app-link" href="#" aria-disabled="true" data-app-url="">Open the app</a>
-  <a class="btn btn-ghost" href="#how">How it works</a>
-  <p class="note" id="app-note">The app address will appear here once it is live.</p>
+  <h1>Partagez vos vidéos, sans le bruit.</h1>
+  <p>Steadyhall est un endroit simple pour envoyer, regarder et discuter de vidéos. Rien n'est inséré dans vos vidéos, et les erreurs de connexion vous expliquent quoi faire.</p>
+  <a class="btn btn-primary hidden" id="app-link" href="#" data-app-url="">Ouvrir l'application</a>
+  <a class="btn btn-ghost" href="#comment">Comment ça marche</a>
+  <p class="note" id="app-note">L'adresse de l'application apparaîtra ici dès sa mise en ligne.</p>
 </section>
 
 <section>
-  <h2>The problem</h2>
-  <p>Many video services fill viewing with interruptions, and sign-in can fail with messages that do not explain what to do next. Steadyhall is built to avoid both.</p>
+  <h2>Le problème</h2>
+  <p>Beaucoup de services vidéo entrecoupent le visionnage de publicités, et la connexion échoue parfois avec des messages qui n'indiquent pas quoi faire ensuite. Steadyhall est conçu pour éviter les deux.</p>
 </section>
 
-<section id="how">
-  <h2>How it works</h2>
+<section id="comment">
+  <h2>Comment ça marche</h2>
   <ol>
-    <li>Sign up with an email address and a password.</li>
-    <li>Upload an MP4, WebM or MOV file up to 300 MB.</li>
-    <li>Your video appears in the feed and on your channel page.</li>
+    <li>Créez un compte avec une adresse e-mail et un mot de passe.</li>
+    <li>Envoyez un fichier MP4, WebM ou MOV de 300 Mo maximum.</li>
+    <li>Votre vidéo apparaît dans le fil d'actualité et sur votre page de chaîne.</li>
   </ol>
 </section>
 
 <section>
-  <h2>Features</h2>
+  <h2>Fonctionnalités</h2>
   <ul>
-    <li>Plain sign-in and upload errors.</li>
-    <li>No ads inserted into your videos.</li>
-    <li>Seek within a video, like, comment and subscribe.</li>
-    <li>A channel page for each creator.</li>
+    <li>Messages d'erreur clairs pour la connexion et l'envoi.</li>
+    <li>Aucune publicité insérée dans vos vidéos.</li>
+    <li>Déplacement dans la vidéo, j'aime, commentaires et abonnements.</li>
+    <li>Une page de chaîne pour chaque créateur.</li>
   </ul>
 </section>
 
 <section>
-  <h2>Pricing</h2>
-  <p>Free during early access. There are no paid plans yet.</p>
+  <h2>Tarifs</h2>
+  <p>Gratuit pendant l'accès anticipé. Il n'existe pas encore de formule payante.</p>
 </section>
 
 <section>
-  <h2>Questions</h2>
-  <p><strong>Can I import videos from another service?</strong> Not yet.</p>
-  <p><strong>Can I delete my videos?</strong> Yes, from the manage page.</p>
-  <p><strong>Is Steadyhall the same as another service?</strong> No. It is a separate product with its own design and code.</p>
+  <h2>Questions fréquentes</h2>
+  <p><strong>Puis-je importer mes vidéos depuis un autre service ?</strong> Pas encore.</p>
+  <p><strong>Puis-je supprimer mes vidéos ?</strong> Oui, depuis la page de gestion.</p>
+  <p><strong>Steadyhall est-il identique à un autre service ?</strong> Non. C'est un produit distinct, avec son propre design et son propre code.</p>
 </section>
 
 <section>
-  <h2>Try it</h2>
-  <p>Create an account and upload your first video.</p>
-  <a class="btn btn-primary" href="#" aria-disabled="true" data-app-url="">Create an account</a>
+  <h2>Essayez</h2>
+  <p>Créez un compte et envoyez votre première vidéo.</p>
+  <a class="btn btn-primary hidden" href="#" data-app-url="">Créer un compte</a>
 </section>
 
 </main>
-<footer><div class="wrap" style="max-width:760px;margin:0 auto;padding:0 20px">Steadyhall is in early access. This page is a static showcase; it stores nothing about you.</div></footer>
+<footer><div class="wrap" style="max-width:760px;margin:0 auto;padding:0 20px">Steadyhall est en accès anticipé. Cette page est une vitrine statique ; elle ne stocke aucune information vous concernant.</div></footer>
 <script>
-  // Set APP_URL to the public address of the running app once it is deployed.
+  // Renseignez APP_URL avec l'adresse publique de l'application une fois déployée.
+  // Tant qu'elle est vide, les boutons restent masqués.
   var APP_URL = "";
   if (APP_URL) {
     document.querySelectorAll("[data-app-url]").forEach(function (a) {
-      a.href = APP_URL; a.removeAttribute("aria-disabled");
+      a.href = APP_URL; a.classList.remove("hidden");
     });
     document.getElementById("app-note").textContent = "";
   }
