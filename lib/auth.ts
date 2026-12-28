@@ -3,8 +3,35 @@ import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import db from "./db";
 
-const SECRET = process.env.SESSION_SECRET || "dev-secret-change-me-please";
+import fs from "fs";
+import path from "path";
+import { DATA_DIR } from "./db";
+
+// The signing key must never be a value written in the source code: anyone who can read the
+// repository could forge a session for any user. Production refuses to start without it.
+// In development a random key is generated once and kept in data/ (which is not committed).
+function loadSecret(): string {
+  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
+  // `next build` also runs in production mode but never serves sessions, so only the server needs the key.
+  if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
+    throw new Error("SESSION_SECRET must be set in production");
+  }
+  const file = path.join(DATA_DIR, "session-secret");
+  if (fs.existsSync(file)) return fs.readFileSync(file, "utf8").trim();
+  const secret = crypto.randomBytes(32).toString("hex");
+  fs.writeFileSync(file, secret, { mode: 0o600 });
+  return secret;
+}
+
+const SECRET = loadSecret();
 export const SESSION_COOKIE = "rt_session";
+export const SESSION_COOKIE_OPTIONS = {
+  httpOnly: true,
+  sameSite: "lax" as const,
+  secure: process.env.NODE_ENV === "production",
+  path: "/",
+  maxAge: 60 * 60 * 24 * 30,
+};
 
 function sign(value: string): string {
   const sig = crypto.createHmac("sha256", SECRET).update(value).digest("base64url");

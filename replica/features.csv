@@ -1,25 +1,25 @@
 feature,area,priority,original,clone,notes
-Browse home feed of video cards,feed,must,yes,no,grid with title, channel, views, thumbnail
-Filter feed by category,categories,must,yes,no,category chips on home
-Watch a video with player,playback,must,yes,no,HTML5 video, range streaming for seek
-Video metadata (title, channel, views, date),playback,must,yes,no,
-Like / dislike a video,engagement,must,yes,no,toggle per user
-Comment on a video,engagement,must,yes,no,flat comments (no threading v1)
-View count increments on watch,playback,must,yes,no,
-Search videos by query,search,must,yes,no,title + description match
-Sign up with email + password,auth,must,yes,no,
-Sign in / sign out,auth,must,yes,no,
-Upload a video file (mp4/webm),upload,must,yes,no,multer, size + type limits
-Set title/description/category on upload,upload,must,yes,no,
-Auto thumbnail placeholder on upload,upload,must,yes,no,generated or uploaded thumb
-Channel page with creator's videos,channel,must,yes,no,
-Subscribe / unsubscribe to a channel,channel,must,yes,no,toggle + count
-Related videos on watch page,playback,must,yes,no,by category then recency
-Recommended feed ranking,feed,should,yes,no,recency + views + category, not ML
-Delete my own video,manage,should,yes,no,owner check
-Channel about / description,channel,should,yes,no,
-Avatar per user,profile,should,yes,no,optional upload
-Share / copy link,playback,should,yes,no,copy URL to clipboard
+Browse home feed of video cards,feed,must,yes,yes,"grid with title, channel, views, thumbnail"
+Filter feed by category,categories,must,yes,yes,category chips on home
+Watch a video with player,playback,must,yes,yes,"HTML5 video, Range streaming for seek"
+"Video metadata (title, channel, views, date)",playback,must,yes,yes,
+Like / dislike a video,engagement,must,yes,yes,toggle per user
+Comment on a video,engagement,must,yes,yes,"flat comments, newest first, no threading"
+View count increments on watch,playback,must,yes,yes,increments on each page load (no dedupe yet)
+Search videos by query,search,must,yes,yes,title + description match
+Sign up with email + password,auth,must,yes,yes,
+Sign in / sign out,auth,must,yes,yes,
+Upload a video file (mp4/webm),upload,must,yes,yes,"mp4/webm/mov, 300 MB cap, type checked client and server"
+Set title/description/category on upload,upload,must,yes,yes,
+Auto thumbnail placeholder on upload,upload,must,yes,yes,"uploaded thumb, or gradient placeholder with title (no frame extraction)"
+Channel page with creator's videos,channel,must,yes,yes,
+Subscribe / unsubscribe to a channel,channel,must,yes,yes,toggle + count
+Related videos on watch page,playback,must,yes,yes,"same category first, then views"
+Recommended feed ranking,feed,should,yes,partial,"sort only (newest, most viewed, oldest); no recommendation ranking"
+Delete my own video,manage,should,yes,yes,owner check on API and in UI
+Channel about / description,channel,should,yes,partial,shown on channel page; cannot be edited yet
+Avatar per user,profile,should,yes,partial,displayed when set; no upload UI
+Share / copy link,playback,should,yes,no,
 Playlists (create + add),playlists,could,yes,no,
 Nested comment replies,engagement,could,yes,no,
 Watch later / save,engagement,could,yes,no,
@@ -28,5 +28,8 @@ Live streaming/Minireels,realtime,skip,yes,skip,realtime infra out of scope for 
 YouTube content catalogue,content,skip,yes,skip,only user-uploaded videos
 ML recommendations,realtime,skip,yes,skip,replaced by ranking heuristic
 Ads / Premium monetisation,business,skip,yes,skip,not rebuilding the business
-Shorts vertical format,format,skip,yes,skip,separate format, later
-Trademark / logo / "YouTube" name,brand,skip,yes,skip,clone is rebranded
+Shorts vertical format,format,skip,yes,skip,"separate format, later"
+"Trademark / logo / ""YouTube"" name",brand,skip,yes,skip,clone is rebranded
+Plain-language errors on sign-in and upload,fixes,should,no,yes,fix for 'sign-in won't work' reviews: say what went wrong and what to do
+Ad-free playback (no ad slots in the app),fixes,should,no,yes,fix for 'too many ads' reviews; product policy: no ads in this app
+Comments can be switched off per video,fixes,could,no,no,fix for 'settings hidden behind login' reviews; not built yet

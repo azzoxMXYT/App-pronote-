@@ -57,6 +57,7 @@ export default function HomePage() {
           {loading ? "Loading…" : `${videos.length} videos`}
         </span>
         <select
+          aria-label="Sort videos"
           value={sort}
           onChange={(e) => setSort(e.target.value)}
           className="bg-surface-2 border border-border rounded-md px-2 py-1 text-sm"
@@ -69,9 +70,9 @@ export default function HomePage() {
 
       {!loading && videos.length === 0 && (
         <div className="text-center py-20">
-          <p className="text-text-muted">No videos here yet.</p>
+          <p className="text-text-muted">Nothing here yet. Be the first to share a video.</p>
           <Link href="/upload" className="inline-block mt-3 px-4 py-2 rounded-pill bg-accent text-on-accent text-sm font-semibold">
-            Upload the first one
+            Share a video
           </Link>
         </div>
       )}

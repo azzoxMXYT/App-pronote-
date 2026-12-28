@@ -37,6 +37,8 @@
   "exclude": [
     "node_modules",
     "replica",
-    "replica-skill"
+    "e2e",
+    "replica-skill",
+    "playwright.config.ts"
   ]
 }

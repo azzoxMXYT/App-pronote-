@@ -2,9 +2,8 @@ import "./globals.css";
 import Header from "@/components/Header";
 
 export const metadata = {
-  title: "ReTube — a clean-room YouTube-style app",
-  description:
-    "A from-scratch video sharing app rebuilt with the Replica skill. Not affiliated with YouTube.",
+  title: "Steadyhall — share videos without the noise",
+  description: "Upload, watch and talk about videos in a calm, uncluttered space.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

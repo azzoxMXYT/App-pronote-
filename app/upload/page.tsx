@@ -101,7 +101,7 @@ export default function UploadPage() {
   if (authed === false) {
     return (
       <div className="text-center py-24">
-        <p className="text-text-muted">Sign in to upload videos.</p>
+        <p className="text-text-muted">Sign in to share a video.</p>
         <Link href="/login" className="inline-block mt-3 px-4 py-2 rounded-pill bg-accent text-on-accent font-semibold">
           Sign in
         </Link>

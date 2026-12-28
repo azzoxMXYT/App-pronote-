@@ -85,14 +85,14 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         {isRegister ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="text-accent-text hover:underline">
+            <Link href="/login" className="text-accent-text underline">
               Sign in
             </Link>
           </>
         ) : (
           <>
             No account?{" "}
-            <Link href="/register" className="text-accent-text hover:underline">
+            <Link href="/register" className="text-accent-text underline">
               Sign up
             </Link>
           </>

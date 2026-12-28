@@ -5,7 +5,7 @@ import {
   hashPassword,
   isValidEmail,
   createSessionToken,
-  SESSION_COOKIE,
+  SESSION_COOKIE, SESSION_COOKIE_OPTIONS,
 } from "@/lib/auth";
 
 export const runtime = "nodejs";
@@ -56,11 +56,6 @@ export async function POST(req: Request) {
 
   const token = createSessionToken(userId);
   const res = NextResponse.json({ ok: true, user: { id: userId, displayName, handle } });
-  res.cookies.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  res.cookies.set(SESSION_COOKIE, token, SESSION_COOKIE_OPTIONS);
   return res;
 }

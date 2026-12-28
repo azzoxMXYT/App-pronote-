@@ -65,11 +65,11 @@ export function listFeed(category: string | null, sort: string): VideoView[] {
     params.push(category);
   }
   if (sort === "popular") {
-    sql += " order by v.views desc, v.created_at desc limit 60";
+    sql += " order by v.views desc, v.created_at desc, v.rowid desc limit 60";
   } else if (sort === "old") {
-    sql += " order by v.created_at asc limit 60";
+    sql += " order by v.created_at asc, v.rowid asc limit 60";
   } else {
-    sql += " order by v.created_at desc limit 60";
+    sql += " order by v.created_at desc, v.rowid desc limit 60";
   }
   return (db.prepare(sql).all(...params) as any[]).map(mapVideo);
 }

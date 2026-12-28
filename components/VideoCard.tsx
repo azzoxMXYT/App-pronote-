@@ -6,7 +6,7 @@ import type { VideoView } from "@/lib/types";
 export default function VideoCard({ video }: { video: VideoView }) {
   const hasThumb = !!video.thumbnailUrl;
   return (
-    <Link href={`/watch/${video.id}`} className="group block">
+    <Link href={`/watch/${video.id}`} prefetch={false} className="group block">
       <div className="relative aspect-video w-full rounded-card overflow-hidden bg-surface-2">
         {hasThumb ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -29,7 +29,7 @@ export default function VideoCard({ video }: { video: VideoView }) {
       </div>
 
       <div className="flex gap-3 mt-3">
-        <Link href={`/channel/${video.channelId}`} onClick={(e) => e.stopPropagation()} className="shrink-0">
+        <Link href={`/channel/${video.channelId}`} prefetch={false} onClick={(e) => e.stopPropagation()} className="shrink-0">
           <Avatar name={video.channelName} url={video.channelAvatar} size={36} />
         </Link>
         <div className="min-w-0">

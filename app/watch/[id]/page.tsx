@@ -25,6 +25,14 @@ type WatchData = {
   isOwner: boolean;
 };
 
+function ThumbIcon({ down = false }: { down?: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" style={down ? { transform: "scaleY(-1)" } : undefined}>
+      <path d="M7 10v11M7 10l4-7a2 2 0 0 1 2 2v3h6a2 2 0 0 1 2 2l-1.5 7.5A2 2 0 0 1 17.5 19H7" />
+    </svg>
+  );
+}
+
 export default function WatchPage() {
   const params = useParams<{ id: string }>();
   const id = params.id;
@@ -114,7 +122,7 @@ export default function WatchPage() {
   }
 
   async function removeVideo() {
-    if (!confirm("Delete this video? This cannot be undone.")) return;
+    if (!confirm("Delete this video? You can’t undo this.")) return;
     const res = await fetch(`/api/videos/${id}`, { method: "DELETE" });
     if (res.ok) router.push("/manage");
   }
@@ -122,9 +130,9 @@ export default function WatchPage() {
   if (notFound) {
     return (
       <div className="text-center py-24">
-        <h1 className="text-2xl font-bold">Video unavailable</h1>
+        <h1 className="text-2xl font-bold">This video isn’t here anymore</h1>
         <Link href="/" className="text-accent-text mt-3 inline-block">
-          Back to home
+          Go to the home page
         </Link>
       </div>
     );
@@ -152,7 +160,7 @@ export default function WatchPage() {
         <h1 className="text-xl font-semibold mt-4">{video.title}</h1>
 
         <div className="flex flex-wrap items-center gap-3 mt-3">
-          <Link href={channelHref} className="flex items-center gap-3">
+          <Link href={channelHref} prefetch={false} className="flex items-center gap-3">
             <Avatar name={video.channelName} url={video.channelAvatar} size={40} />
             <div>
               <div className="font-semibold">{video.channelName}</div>
@@ -175,18 +183,20 @@ export default function WatchPage() {
             <div className="flex items-center rounded-pill bg-surface-2 overflow-hidden">
               <button
                 onClick={() => vote(1)}
+                aria-label="Like"
                 aria-pressed={liked === 1}
                 className={`px-4 py-2 text-sm hover:bg-border ${liked === 1 ? "text-accent-text font-semibold" : ""}`}
               >
-                👍 {formatCount(likes.likes)}
+                <span className="inline-flex items-center gap-1.5"><ThumbIcon /> {formatCount(likes.likes)}<span className="sr-only"> likes</span></span>
               </button>
               <span className="w-px h-6 bg-border" />
               <button
                 onClick={() => vote(-1)}
+                aria-label="Dislike"
                 aria-pressed={liked === -1}
                 className={`px-4 py-2 text-sm hover:bg-border ${liked === -1 ? "text-accent-text font-semibold" : ""}`}
               >
-                👎 {formatCount(likes.dislikes)}
+                <span className="inline-flex items-center gap-1.5"><ThumbIcon down /> {formatCount(likes.dislikes)}<span className="sr-only"> dislikes</span></span>
               </button>
             </div>
             {data.isOwner && (
@@ -259,7 +269,7 @@ export default function WatchPage() {
       <aside className="space-y-3">
         {related.length === 0 && <p className="text-sm text-text-muted">No related videos yet.</p>}
         {related.map((r) => (
-          <Link key={r.id} href={`/watch/${r.id}`} className="flex gap-2 group">
+          <Link key={r.id} href={`/watch/${r.id}`} prefetch={false} className="flex gap-2 group">
             <div className="relative w-40 shrink-0 aspect-video rounded-lg overflow-hidden bg-surface-2">
               {r.thumbnailUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element

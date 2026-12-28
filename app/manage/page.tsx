@@ -18,12 +18,15 @@ export default function ManagePage() {
   const [videos, setVideos] = useState<MyVideo[] | null>(null);
   const [authed, setAuthed] = useState(true);
 
+  // Check the session first so signed-out visitors never hit the protected API.
   function load() {
-    fetch("/api/videos?mine=1")
-      .then(async (r) => {
-        if (r.status === 401) return setAuthed(false);
-        const d = await r.json();
-        setVideos(d.videos || []);
+    fetch("/api/me")
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d.user) return setAuthed(false);
+        return fetch("/api/videos?mine=1")
+          .then((r) => r.json())
+          .then((v) => setVideos(v.videos || []));
       })
       .catch(() => setVideos([]));
   }
@@ -31,7 +34,7 @@ export default function ManagePage() {
   useEffect(load, []);
 
   async function remove(id: string) {
-    if (!confirm("Delete this video? This cannot be undone.")) return;
+    if (!confirm("Delete this video? You can’t undo this.")) return;
     const res = await fetch(`/api/videos/${id}`, { method: "DELETE" });
     if (res.ok) setVideos((v) => (v || []).filter((x) => x.id !== id));
   }
@@ -57,12 +60,12 @@ export default function ManagePage() {
       </div>
 
       {videos.length === 0 ? (
-        <p className="text-text-muted">You haven’t uploaded anything yet.</p>
+        <p className="text-text-muted">You haven’t shared anything yet.</p>
       ) : (
         <ul className="divide-y divide-border">
           {videos.map((v) => (
             <li key={v.id} className="flex gap-4 py-4 items-center">
-              <Link href={`/watch/${v.id}`} className="w-40 shrink-0 aspect-video rounded-lg overflow-hidden bg-surface-2">
+              <Link href={`/watch/${v.id}`} prefetch={false} className="w-40 shrink-0 aspect-video rounded-lg overflow-hidden bg-surface-2">
                 {v.thumbnail_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={v.thumbnail_url} alt="" className="w-full h-full object-cover" />
@@ -71,7 +74,7 @@ export default function ManagePage() {
                 )}
               </Link>
               <div className="flex-1 min-w-0">
-                <Link href={`/watch/${v.id}`} className="font-semibold clamp-2 hover:text-accent-text">
+                <Link href={`/watch/${v.id}`} prefetch={false} className="font-semibold clamp-2 hover:text-accent-text">
                   {v.title}
                 </Link>
                 <p className="text-xs text-text-muted mt-1">

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
-import { verifyPassword, createSessionToken, SESSION_COOKIE } from "@/lib/auth";
+import { verifyPassword, createSessionToken, SESSION_COOKIE, SESSION_COOKIE_OPTIONS } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
@@ -19,11 +19,6 @@ export async function POST(req: Request) {
 
   const token = createSessionToken(user.id);
   const res = NextResponse.json({ ok: true, user: { id: user.id, displayName: user.display_name } });
-  res.cookies.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  res.cookies.set(SESSION_COOKIE, token, SESSION_COOKIE_OPTIONS);
   return res;
 }

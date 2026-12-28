@@ -1,0 +1,24 @@
+{
+  "avoid": [
+    "YouTube",
+    "Google",
+    "Gemini",
+    "Premium",
+    "Twitch",
+    "Twitter",
+    "ReTube"
+  ],
+  "app_store": {
+    "name": "Steadyhall: Share Videos",
+    "subtitle": "Upload, watch, talk",
+    "promotional_text": "Your videos, with no ads in between. Upload in a minute.",
+    "description": "Steadyhall is a calm place to share videos.\n\nUpload a video, give it a title and a category, and it appears in the feed. Viewers can watch, like, comment and subscribe to your channel. Nothing plays before your video, and nothing is locked behind a paywall.\n\nWhat you get:\n- Upload MP4, WebM or MOV files up to 300 MB\n- Browse by category or search by title\n- Watch with seeking, likes and comments\n- A channel page with your videos and subscribers\n- Delete your own videos at any time\n\nSteadyhall is an independent app. It is not affiliated with any other video service.",
+    "keywords": "video,channel,creator,clips,subscribe,comments,category,search",
+    "whats_new": "First public version: upload, watch, search, comment, subscribe."
+  },
+  "google_play": {
+    "title": "Steadyhall: Share Videos",
+    "short_description": "Upload your videos and talk with viewers, without the noise.",
+    "full_description": "Steadyhall is a calm place to share videos.\n\nUpload a video, give it a title and a category, and it appears in the feed. Viewers can watch, like, comment and subscribe to your channel.\n\nNo ads are inserted into your videos. No paywall sits between a viewer and your content.\n\nSteadyhall is an independent app. It is not affiliated with any other video service."
+  }
+}
