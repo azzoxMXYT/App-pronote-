@@ -1,0 +1,29 @@
+{
+  "name": "Steadyhall",
+  "avoid": [
+    "YouTube",
+    "Google",
+    "Gemini",
+    "Suno",
+    "Starz",
+    "Twitch",
+    "Twitter",
+    "ReTube",
+    "Retube",
+    "retube"
+  ],
+  "domains": [
+    "youtube.com",
+    "youtu.be",
+    "youtube-nocookie.com",
+    "googlevideo.com",
+    "ytimg.com"
+  ],
+  "colors": [
+    "#ff0000",
+    "#cc0000",
+    "#282828",
+    "#f9f9f9"
+  ],
+  "note": "avoid/domains/colors used by sweep.py, listing.py and replica-deploy. #282828 and #f9f9f9 are the original's common UI greys; the clone's own palette is indigo (replica/design/tokens.json)."
+}
