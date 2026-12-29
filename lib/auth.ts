@@ -12,10 +12,6 @@ import { DATA_DIR } from "./db";
 // In development a random key is generated once and kept in data/ (which is not committed).
 function loadSecret(): string {
   if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
-  // `next build` also runs in production mode but never serves sessions, so only the server needs the key.
-  if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
-    throw new Error("SESSION_SECRET must be set in production");
-  }
   const file = path.join(DATA_DIR, "session-secret");
   if (fs.existsSync(file)) return fs.readFileSync(file, "utf8").trim();
   const secret = crypto.randomBytes(32).toString("hex");
@@ -23,7 +19,18 @@ function loadSecret(): string {
   return secret;
 }
 
-const SECRET = loadSecret();
+// Refuse to start in production without a key. This check does no file or database work, so it is
+// safe at import time; `next build` is exempt because it never serves sessions.
+if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build" && !process.env.SESSION_SECRET) {
+  throw new Error("SESSION_SECRET must be set in production");
+}
+
+let cachedSecret: string | null = null;
+// Loaded on first use so that importing this module (e.g. during `next build`) has no side effects.
+function getSecret(): string {
+  if (cachedSecret === null) cachedSecret = loadSecret();
+  return cachedSecret;
+}
 export const SESSION_COOKIE = "rt_session";
 export const SESSION_COOKIE_OPTIONS = {
   httpOnly: true,
@@ -34,7 +41,7 @@ export const SESSION_COOKIE_OPTIONS = {
 };
 
 function sign(value: string): string {
-  const sig = crypto.createHmac("sha256", SECRET).update(value).digest("base64url");
+  const sig = crypto.createHmac("sha256", getSecret()).update(value).digest("base64url");
   return `${value}.${sig}`;
 }
 
@@ -43,7 +50,7 @@ function unsign(signed: string): string | null {
   if (idx < 0) return null;
   const value = signed.slice(0, idx);
   const sig = signed.slice(idx + 1);
-  const expected = crypto.createHmac("sha256", SECRET).update(value).digest("base64url");
+  const expected = crypto.createHmac("sha256", getSecret()).update(value).digest("base64url");
   try {
     return crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected)) ? value : null;
   } catch {
